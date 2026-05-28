@@ -27,6 +27,22 @@ inductive Ex where
   | falseE : Ex
   | observeE : String → Ex → Ex
 
+namespace Ex
+
+def toString : Ex → String
+  | varE x => x
+  | flipE p => s!"flip {p}"
+  | ifE g t e => s!"if {toString g} then {toString t} else {toString e}"
+  | letE x e₁ e₂ => s!"let {x} = {toString e₁} in {toString e₂}"
+  | trueE => "true"
+  | falseE => "false"
+  | observeE x body => s!"observe {x} in {toString body}"
+
+instance : ToString Ex where
+  toString := toString
+
+end Ex
+
 abbrev CompState := BDD × Array Float -- evidence × weights
 abbrev CompM :=
   StateT CompState $

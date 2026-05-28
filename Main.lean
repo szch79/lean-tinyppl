@@ -46,3 +46,21 @@ def observeTower : Ex :=
 
 #eval observeTower.queryBDD.toString
 #eval observeTower.infer.run'
+
+--- For executable.
+
+def runTest (t : Ex) (name : String) : IO Unit := do
+  IO.println s!"----- {name} -----\n{t}"
+  IO.println <| "".pushn '-' (name.length + 12)
+  IO.println s!"Bompiled BDD: {t.queryBDD}"
+  IO.println s!"Inference result: {t.infer.run'}"
+  IO.println <| "".pushn '-' (name.length + 12)
+  IO.println ""
+
+def main : IO Unit := do
+  for (t, n) in #[(test1, "Simple flip"),
+                  (test2, "Joint"),
+                  (tower, "Tower"),
+                  (observeTest, "Conditional"),
+                  (observeTower, "Tower Conditional")] do
+    runTest t n
