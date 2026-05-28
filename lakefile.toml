@@ -1,0 +1,24 @@
+name = "TinyPPL"
+version = "0.1.0"
+defaultTargets = ["HashCons"]
+
+[leanOptions]
+pp.unicode.fun = true                 # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+mvcgen.warning = false
+
+[[lean_lib]]
+name = "HashCons"
+
+[[lean_lib]]
+name = "BDD"
+
+[[lean_lib]]
+name = "TinyPPL"
+
+[[lean_exe]]
+name = "demo"
+root = "Main"
