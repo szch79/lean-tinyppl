@@ -32,7 +32,7 @@ def tower : Ex :=
 def observeTest : Ex :=
   [ppl|
     let x = flip 0.5 in
-      let y = flip 0.3 in
+      let y = flip 0.7 in
         observe x in y]
 
 #eval observeTest.queryBDD.toString
@@ -58,9 +58,9 @@ def runTest (t : Ex) (name : String) : IO Unit := do
   IO.println ""
 
 def main : IO Unit := do
-  for (t, n) in #[(test1, "Simple flip"),
-                  (test2, "Joint"),
+  for (t, n) in #[(test1, "P(flip 0.3)"),
+                  (test2, "P(x ∧ y)"),
                   (tower, "Tower"),
-                  (observeTest, "Conditional"),
+                  (observeTest, "P(y | x)"),
                   (observeTower, "Tower Conditional")] do
     runTest t n

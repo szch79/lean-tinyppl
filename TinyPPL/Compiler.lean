@@ -79,12 +79,15 @@ def Ex.comp (env : Env) (e : Ex) : CompM BDD := do
     set ((← ite (obs, ev, (← mkF))), weights)
     comp env e
 
-def Ex.comp' (e : Ex) : MaxShared BDD (BDD × BDD × Array Float) := do
-  let (query, (evidence, weights)) ← CompM.run (comp {} e) (← mkT, #[])
+def Ex.compInfer (e : Ex) : MaxShared BDD (BDD × BDD × Array Float) := do
+  let (query, (evidence, weights)) ← CompM.run (s := (← mkT, #[])) do
+    let body ← comp ∅ e
+    let (evidence, _) ← get
+    return ← ite (body, evidence, (← mkF))
   return (query, evidence, weights)
 
 def Ex.query' (e : Ex) : MaxShared BDD BDD := do
-  return (← e.comp').1
+  return (← e.compInfer).1
 
 def Ex.queryBDD (e : Ex) : BDD := MaxShared.run' e.query'
 
@@ -101,7 +104,7 @@ def InferM.run' {α : Type} (inf : InferM α) : α :=
   MemoT.run' (tag := BDD_wmc) inf
 
 def Ex.infer (e : Ex) : InferM Float := do
-  let (query, evidence, weights) := MaxShared.run' e.comp'
+  let (query, evidence, weights) := MaxShared.run' e.compInfer
   let pQE ← query.wmcM $ makeWeightAsg weights
   let pE ← evidence.wmcM $ makeWeightAsg weights
   return pQE / pE
